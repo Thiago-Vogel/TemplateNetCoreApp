@@ -1,26 +1,28 @@
-﻿using AppCore.Dtos;
+using AppCore.Dtos;
 using AppCore.Implementations;
 using AppCore.Models;
+using Infrastructure.DataTypes;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Routing;
+using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
 
 namespace Web.Controllers
 {
     [ApiController]
-    public class EntidadeController:ControllerBase
+    public class EntidadeController : ControllerBase
     {
-        IEF_Service<Entidade> entidades;
-        public EntidadeController(IEF_Service<Entidade> _entidades)
+        private readonly IEF_Service<Entidade> entidades;
+        private readonly EF_Context context;
+
+        public EntidadeController(IEF_Service<Entidade> _entidades, EF_Context context)
         {
             entidades = _entidades;
+            this.context = context;
         }
-        
+
         [HttpGet]
         [Route("Entidade/Get")]
         public async Task<string> Get([FromQuery] EntidadeParams query)
@@ -32,19 +34,24 @@ namespace Web.Controllers
                  (e.data >= query.data || query.data == null) &&
                  (e.texto == query.texto || query.texto == null) &&
                  (e.valor >= query.valor || query.valor == 0);
-        
-            var obj = await entidades.GetAsync(expression,query.limit,query.page);
+
+            var obj = await entidades.GetAsync(expression, query.limit, query.page);
             return JsonConvert.SerializeObject(obj);
         }
-        
+
         [HttpPost]
         [Route("Entidade/Post")]
-        public async Task<string> Post(Entidade entity)
+        public async Task<ActionResult<string>> Post([FromBody] Entidade entity)
         {
+            if (entity.Id != 0 && context is EF_SqlServerContext && context.Database.IsSqlServer())
+            {
+                return BadRequest();
+            }
+
             var obj = await entidades.AddAsync(entity);
             return JsonConvert.SerializeObject(obj);
         }
-        
+
         [HttpPut]
         [Route("Entidade/Put")]
         public async Task<string> Put(Entidade entity)
@@ -52,7 +59,7 @@ namespace Web.Controllers
             var obj = await entidades.UpdateAsync(entity);
             return JsonConvert.SerializeObject(obj);
         }
-        
+
         [HttpDelete]
         [Route("Entidade/Delete")]
         public async Task<string> Delete(Entidade entity)
@@ -60,6 +67,5 @@ namespace Web.Controllers
             var obj = await entidades.DeleteAsync(entity);
             return JsonConvert.SerializeObject(obj);
         }
-
     }
 }

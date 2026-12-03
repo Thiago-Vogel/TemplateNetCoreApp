@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace Infrastructure.Migrations
@@ -11,23 +11,19 @@ namespace Infrastructure.Migrations
                 name: "Entidades",
                 columns: table => new
                 {
-                    Id = table.Column<int>(nullable: false)
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    texto = table.Column<string>(nullable: true),
-                    valor = table.Column<int>(nullable: false),
-                    data = table.Column<DateTime>(nullable: true),
-                    ativo = table.Column<bool>(nullable: false)
+                    texto = table.Column<string>(type: "TEXT", nullable: true),
+                    valor = table.Column<int>(type: "INTEGER", nullable: false),
+                    data = table.Column<DateTime>(type: "TEXT", nullable: true),
+                    ativo = table.Column<bool>(type: "INTEGER", nullable: false)
                 },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Entidades", x => x.Id);
-                });
+                constraints: table => table.PrimaryKey("PK_Entidades", entity => entity.Id));
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropTable(
-                name: "Entidades");
+            migrationBuilder.DropTable(name: "Entidades");
         }
     }
 }

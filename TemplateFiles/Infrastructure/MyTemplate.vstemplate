@@ -18,11 +18,17 @@
     <Project TargetFileName="Template.Infrastructure.csproj" File="Template.Infrastructure.csproj" ReplaceParameters="true">
       <Folder Name="DataTypes" TargetFolderName="DataTypes">
         <ProjectItem ReplaceParameters="true" TargetFileName="EF_Context.cs">EF_Context.cs</ProjectItem>
+        <ProjectItem ReplaceParameters="true" TargetFileName="EF_SqlServerContext.cs">EF_SqlServerContext.cs</ProjectItem>
       </Folder>
       <Folder Name="Migrations" TargetFolderName="Migrations">
         <ProjectItem ReplaceParameters="true" TargetFileName="20201014220349_CreateDataBase.cs">20201014220349_CreateDataBase.cs</ProjectItem>
         <ProjectItem ReplaceParameters="true" TargetFileName="20201014220349_CreateDataBase.Designer.cs">20201014220349_CreateDataBase.Designer.cs</ProjectItem>
         <ProjectItem ReplaceParameters="true" TargetFileName="EF_ContextModelSnapshot.cs">EF_ContextModelSnapshot.cs</ProjectItem>
+        <Folder Name="SqlServer" TargetFolderName="SqlServer">
+          <ProjectItem ReplaceParameters="true" TargetFileName="20261202171207_CreateSqlServerDatabase.cs">20261202171207_CreateSqlServerDatabase.cs</ProjectItem>
+          <ProjectItem ReplaceParameters="true" TargetFileName="20261202171207_CreateSqlServerDatabase.Designer.cs">20261202171207_CreateSqlServerDatabase.Designer.cs</ProjectItem>
+          <ProjectItem ReplaceParameters="true" TargetFileName="EF_SqlServerContextModelSnapshot.cs">EF_SqlServerContextModelSnapshot.cs</ProjectItem>
+        </Folder>
       </Folder>
       <Folder Name="Repositories" TargetFolderName="Repositories">
         <ProjectItem ReplaceParameters="true" TargetFileName="EF_Repository.cs">EF_Repository.cs</ProjectItem>
