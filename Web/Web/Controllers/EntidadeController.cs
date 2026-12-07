@@ -2,6 +2,7 @@ using AppCore.Dtos;
 using AppCore.Implementations;
 using AppCore.Models;
 using Infrastructure.DataTypes;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
@@ -12,6 +13,7 @@ using System.Threading.Tasks;
 namespace Web.Controllers
 {
     [ApiController]
+    [AllowAnonymous]
     public class EntidadeController : ControllerBase
     {
         private readonly IEF_Service<Entidade> entidades;
@@ -54,7 +56,7 @@ namespace Web.Controllers
 
         [HttpPut]
         [Route("Entidade/Put")]
-        public async Task<string> Put(Entidade entity)
+        public async Task<string> Put([FromBody] Entidade entity)
         {
             var obj = await entidades.UpdateAsync(entity);
             return JsonConvert.SerializeObject(obj);
@@ -62,7 +64,7 @@ namespace Web.Controllers
 
         [HttpDelete]
         [Route("Entidade/Delete")]
-        public async Task<string> Delete(Entidade entity)
+        public async Task<string> Delete([FromBody] Entidade entity)
         {
             var obj = await entidades.DeleteAsync(entity);
             return JsonConvert.SerializeObject(obj);
